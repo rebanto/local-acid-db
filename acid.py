@@ -151,14 +151,14 @@ class AcidDatabaseServer:
             operation = random.choice(['write', 'read'])
             
             if operation == 'read':
-                print("\n[client] --- triggering Quorum Read ---")
+                print("\n[client] triggering Quorum Read")
                 self.coordinate_read_all()
             elif operation == 'write':
                 key = random.choice(['a', 'b', 'c', 'd', 'e'])
                 value = random.randint(0, 99)
                 timestamp = time.time()
                 
-                print(f"\n[client] --- triggering Quorum Write ({key}={value}) ---")
+                print(f"\n[client] triggering Quorum Write ({key}={value})")
                 self.coordinate_write(key, value, timestamp)
 
 if __name__ == "__main__":
